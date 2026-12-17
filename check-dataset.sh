@@ -948,7 +948,7 @@ function save_readme {
 
 function install_duckdb {
   if [[ ! $(which duckdb) ]]; then
-    curl https://install.duckdb.org | sh &> /dev/null
+    curl https://install.duckdb.org | DUCKDB_VERSION=1.5.6 sh &> /dev/null
     export PATH=$HOME/.duckdb/cli/latest:$PATH
   fi
 }
