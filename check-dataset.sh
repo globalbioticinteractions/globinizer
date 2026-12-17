@@ -1004,11 +1004,11 @@ function generate_network_graphs {
 
   if [[ ! -z "${NETWORK_COMPILER_PRESENT}" ]]
   then
-    source_target_args=("${NETWORK_CATALOG}-${taxon_category_1}-${NETWORK_CATALOG}-${taxon_category_1}" "${NETWORK_CATALOG}-${taxon_category_2}-${NETWORK_CATALOG}-${taxon_category_2}")
+    source_target_args=("${NETWORK_CATALOG}-${taxon_category_1}-${NETWORK_CATALOG}-${taxon_category_1}")
     for source_target in ${source_target_args[@]}
     do
       local network_graph_name="indexed-interactions-${source_target}.svg" 
-      cat indexed-interactions.tsv.gz | gunzip | ${NETWORK_COMPILER_SCRIPT} $(echo "${source_target}" | tr '-' ' ') | tee indexed-interactions-${source_target}.dot | sfdp -Tsvg > "$network_graph_name"
+      cat indexed-interactions.tsv.gz | gunzip | ${NETWORK_COMPILER_SCRIPT} $(echo "${source_target}" | tr '-' ' ') | tee indexed-interactions-${source_target}.dot | dot -Tsvg > "$network_graph_name"
       echo "${network_graph_name}" >> network-graph-names.txt
     done 
     echo "$(cat <<_EOF_
