@@ -967,7 +967,7 @@ function install_deps {
     sudo apt -q install libxml2-utils
     sudo apt -q install pv
     sudo apt -q install mapserver-bin
-    sudo pip install s3cmd &> /dev/null   
+    sudo apt -q install s3cmd
   fi
 
   install_duckdb
